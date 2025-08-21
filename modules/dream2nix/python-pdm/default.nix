@@ -165,7 +165,10 @@ in {
             else if cfg.sourceSelector == "sdist"
             then libpdm.preferSdistSelector
             else throw "Invalid sourceSelector: ${cfg.sourceSelector}";
-          source = pkg.sources.${selector (lib.attrNames pkg.sources)};
+          source = 
+            if (lib.attrNames pkg.sources) == []
+            then null # Git dependencies have no sources, rely on overrides
+            else pkg.sources.${selector (lib.attrNames pkg.sources)};
         in {
           imports = [
             ./interface-dependency.nix
