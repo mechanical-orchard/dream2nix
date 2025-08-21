@@ -167,7 +167,7 @@ in {
             else throw "Invalid sourceSelector: ${cfg.sourceSelector}";
           source = 
             if (lib.attrNames pkg.sources) == []
-            then null # Git dependencies have no sources, rely on overrides
+            then {} # Git dependencies have no sources, rely on overrides
             else pkg.sources.${selector (lib.attrNames pkg.sources)};
         in {
           imports = [
