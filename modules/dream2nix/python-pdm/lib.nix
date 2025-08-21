@@ -178,7 +178,10 @@
 
   # TODO: validate against lock file version.
   parsePackage = environ: item: let
-    sources = sourcesToAttrs item.files;
+    # Handle git dependencies that don't have files attribute (issue #1083)
+    sources = if item ? files 
+      then sourcesToAttrs item.files
+      else {}; # Git dependencies will have empty sources, handled by overrides
     compatibleSources =
       lib.filterAttrs
       (
